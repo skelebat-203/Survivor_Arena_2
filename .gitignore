@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Editor and tool config
+.idea
+.vscode
+.mcp.json
+
+# Claude Code: commit only the project rules
+.claude/*
+!.claude/CLAUDE.md

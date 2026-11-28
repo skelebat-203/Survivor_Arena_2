@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dfbipnsw1kmcu"]
+
+[ext_resource type="Script" uid="uid://bnhqhgq4dclle" path="res://mob/mob.gd" id="1_bgsa1"]
+[ext_resource type="PackedScene" uid="uid://s8s5ahxeubuh" path="res://mob/bat/bat_model.tscn" id="1_ifc7n"]
+[ext_resource type="AudioStream" uid="uid://blmlad5xswsuk" path="res://mob/mob_ko.wav" id="3_p7bu6"]
+[ext_resource type="AudioStream" uid="uid://bc2x32vg2jrgb" path="res://mob/mob_take_damage.wav" id="4_ll53k"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5napd"]
+
+[node name="Mob" type="RigidBody3D" unique_id=1726644288]
+collision_layer = 16
+collision_mask = 63
+gravity_scale = 0.0
+script = ExtResource("1_bgsa1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=830602962]
+transform = Transform3D(-2.6226834e-08, -0.6, 0, 0.6, -2.6226834e-08, 0, 0, 0, 0.6, 0, 0.0146282315, 0)
+shape = SubResource("SphereShape3D_5napd")
+
+[node name="bat_model" parent="." unique_id=1518327284 instance=ExtResource("1_ifc7n")]
+unique_name_in_owner = true
+
+[node name="Timer" type="Timer" parent="." unique_id=984102594]
+unique_name_in_owner = true
+wait_time = 2.0
+one_shot = true
+
+[node name="Obsticale_Ray" type="RayCast3D" parent="." unique_id=1608216675]
+unique_name_in_owner = true
+collision_mask = 31
+
+[node name="KO" type="AudioStreamPlayer3D" parent="." unique_id=942186985]
+unique_name_in_owner = true
+stream = ExtResource("3_p7bu6")
+max_db = -10.229
+
+[node name="Dmg" type="AudioStreamPlayer3D" parent="." unique_id=2117909028]
+unique_name_in_owner = true
+stream = ExtResource("4_ll53k")
+max_db = -11.379
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
