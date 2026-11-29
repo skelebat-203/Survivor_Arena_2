@@ -3,65 +3,62 @@
 
 
 ## Current version
-v0.0 (setup and scope). Nothing built yet. Next: step 1 below.
+v0.1.0. Working on subversion v0.1 (foundation: a playable greybox on a phone). v0.0 (setup and scope) is closed: new repo, project rules, tooling, scope in `docs/design_notes/0006` to `0009`, the everything roadmap in `docs/design_notes/0001-roadmap.md`, renderer switched to Compatibility. Next: step 1 below.
 
 ## Where are we now?
-This project is a sequel to the first Survivor Arena FPS. The folder was copied from game 1, so it still carries game 1's git history and remote. `.claude/CLAUDE.md` is drafted and awaiting review (step 2). Everything carried over from game 1 is inspiration, not a standard.
+This project is a sequel to the first Survivor Arena FPS. The repo is new (`Survivor_Arena_2`). The code and assets in the folder are still game 1's, kept as inspiration until v0.1 strips the assets. The game design is `docs/design_notes/0005-intial-design.md`, the scope is in `0006` to `0009`, and the schedule is the roadmap.
 
-## v0.0 plan of action
-Versions follow `versioning.md`; the final step bumps to v0.1.0. v0.0 is setup and scope: no gameplay work. Steps that need a decision from the user stop and wait.
+## v0.1 plan of action
+Versions follow `versioning.md`; the final step bumps to v0.2.0. UI steps need human approval. Patch numbers (v0.1.N) are assigned as features land, in landing order, so the numbers below are expected, not fixed.
 
-1. **Set up a new git repo** (v0.0.1) — detach from game 1's repo and start a clean one on `main`.
-   - Source: user request.
-   - Files: `.git/`, `.gitignore`, `.gitmodules` (listed by `ls` but unreadable; check it).
-   - Verify: `git remote -v` shows none (or the new repo only); branch is `main`; first commit is clean; uncommitted game 1 edits are handled as the user decides.
-   - Deps: user decides keep or discard game 1 history, new repo name and host, and the new token (`safety.md`).
-2. **Review CLAUDE.md** (v0.0.2) — go through the project rules with the user and adjust.
-   - Source: user request.
-   - Files: `.claude/CLAUDE.md`.
-   - Verify: user approves.
-   - Deps: step 1 (so the Git section is final).
-3. **Decide targets and renderer** (v0.0.3) — confirm Android and web, and the renderer each needs.
-   - Source: user request.
-   - Files: `project.godot`, `.claude/CLAUDE.md`.
-   - Verify: decision recorded in a design doc. Note: Godot's web export needs the Compatibility renderer, and the project uses Mobile. Android FPS also needs touch controls.
+This version has several features, so work lands on a `dev/v0.1` branch (`dev-workflow.md`). The sandbox blocks `git worktree add`, so the user runs that command when a worktree is needed.
+
+1. **Project layout and first real test** (v0.1.1) — set up `test/` and a first GdUnit4 test that runs headless and passes (the harness has only printed help so far).
+   - Source: `.claude/CLAUDE.md`, roadmap v0.1.
+   - Files: `test/`, `shared/` (a constants script for the physics layer names, with a test that checks them against `project.godot`).
+   - Verify: the test command in `CLAUDE.md` runs the test and reports a pass; `git status` shows only intended files.
    - Deps: none.
-4. **Decide Godot access for Claude** (v0.0.4) — discuss whether Claude may run Godot, and in what mode.
-   - Source: user request.
-   - Files: `.claude/CLAUDE.md` (Running and testing), possibly a test harness choice.
-   - Verify: decision recorded in `.claude/CLAUDE.md`.
-   - Deps: step 2.
-5. **Scope the game** (v0.0.5) — collect ideas into scoped design docs: game 1's feature list and carried-over fixes, plus new ideas.
-   - Source: `docs/design_notes/0002-proposed_features.md` (working doc of unscoped ideas), "Updates that need to be made" below.
-   - Files: `docs/design_notes/0003-*.md` onward (one design doc per scoped topic).
-   - Verify: each idea is scoped (moved to its design doc) or marked "Decided not to include" with a reason in `0002-proposed_features.md`; user approves.
-   - Deps: steps 3 and 4.
-6. **Write the roadmap** (v0.0.6) — turn the approved scope into versions v0.1 and up.
-   - Source: step 5 design docs.
-   - Files: `docs/design_notes/0001-roadmap.md`.
-   - Verify: every roadmap item points to a design doc; user approves.
+2. **Strip game 1 assets** (v0.1.2) — remove models, textures, shaders and materials so everything starts from primitives. Game 1's sounds stay until v0.8.
+   - Source: `docs/design_notes/0004-asset-sources.md`, roadmap v0.1.
+   - Files: `mob/bat/`, `mob/smoke_puff/`, `mob/spawner/` (models, shaders, textures), `player/simple_gun/`, `player/projectile/`, `player/reticle.png`, `materials/`, `level/checkboard.png`, `level/sky.gdshader`, and the game 1 scenes that use them.
+   - Open: do game 1's scenes and scripts stay as reference, or go? Decide at the start of this step.
+   - Verify: headless import and a scene run are clean (the stale-UID warning goes away); the sound files are still present.
+   - Deps: none. The user deletes in the editor so references update; Claude lists what is unused and checks.
+3. **Greybox main island and placeholder lighthouse** (v0.1.3) — one island and a lighthouse built from primitives.
+   - Source: roadmap v0.1, `0008` item 4.
+   - Files: `level/` (scene, and a script only if needed), physics layers.
+   - Verify: the user opens and runs the scene and approves it; a headless scene run is clean.
+   - Deps: step 2. The user builds the scene; Claude gives exact steps.
+4. **Player controller: keyboard and mouse** (v0.1.4) — move, look, jump, sprint.
+   - Source: roadmap v0.1, `0007`. Game 1's controller is inspiration only; the shape cast question (`0009`) is settled here.
+   - Files: `player/player.gd`, `player/player.tscn`, `test/`.
+   - Verify: tests for the movement logic pass; the user playtests the feel and approves.
+   - Deps: step 3.
+5. **Android debug build on both test phones** (v0.1.5) — export preset, debug signing, and the permission audit.
+   - Source: `0003-platforms-and-renderer.md`, roadmap v0.1.
+   - Files: `export_presets.cfg`, `.godot/export_credentials.cfg` and any key under `tools/` (git-ignored), `project.godot` Android settings, `0003` (record the min and target SDK values and the permission list).
+   - Verify: the greybox runs on the Android 12 phone and on GrapheneOS; the permission list is minimal and recorded.
+   - Deps: step 4. The user installs the Android SDK and a JDK and enables debugging on both phones.
+6. **Touch controls with handedness** (v0.1.6) — touch input actions, on-screen controls, and the left-handed or right-handed option.
+   - Source: `docs/design_notes/0007-weapons-and-beam.md` item 9, roadmap v0.1.
+   - Files: `player/` (touch UI scene and script), `project.godot` input map, `test/`.
+   - Open: which side controls looking around (`0007`). Decide at the start of this step.
+   - Verify: tests pass; the user tests on both phones, in both handed modes, and approves.
    - Deps: step 5.
-7. **Close v0.0** (v0.0.7) — set `config/version` in `project.godot`, replace this plan with the v0.1 plan, bump to v0.1.0.
-   - Source: `versioning.md`.
-   - Files: `project.godot`, `RESUME-HERE.md`, roadmap.
-   - Verify: version reads the same everywhere; user approves.
-   - Deps: step 6.
+7. **Close v0.1** (v0.1.7) — playtest on the target phones, security review, then bump to v0.2.0.
+   - Source: `.claude/CLAUDE.md` version close checklist.
+   - Files: `project.godot` (`config/version`), `RESUME-HERE.md`, roadmap.
+   - Verify: version reads the same everywhere; the user approves.
+   - Deps: steps 1 to 6.
 
 ### Execution
-Recommended: single session with fresh restarts. The steps are small, mostly conversation, and need the user's approval often.
+Recommended: single session with fresh restarts. The steps are small, depend on one another, mostly need your editor work, and need your approval often. Grouped subagents would add overhead without saving tokens.
 
-- Group A (steps 1–2): repo and rules. Sequential.
-- Group B (steps 3–4): platform and tooling decisions. Can run in either order after A.
-- Group C (steps 5–6): scope and roadmap. Sequential, after B.
-- Group D (step 7): close v0.0.
+- Group A (step 1): layout and first test. Can run in parallel with B.
+- Group B (step 2): strip game 1 assets. Touches assets and game 1 scenes only.
+- Group C (steps 3 and 4): island and controller. After B. Sequential.
+- Group D (step 5): Android build. After C.
+- Group E (step 6): touch controls. After D.
+- Group F (step 7): close v0.1. UI/UX approval, playtest, and security review run in the main session with the user.
 
-Status: ☐ A · ☐ B · ☐ C · ☐ D
-
-## Updates that need to be made (carried over from game 1; triaged in step 5)
-1. Fix movement engine so is uses shapecast instead of ray cast
-2. Adjust aim. It is a bit off
-3. If spawner has a mob under it do not spawn
-4. Tweak mob death sound to align timing of sound and death
-5. Add player death
-	- Death annimation - camera points to the sky, gun moves out of frame
-	- Trigger player death - 3 hits
+Status: ☐ A · ☐ B · ☐ C · ☐ D · ☐ E · ☐ F

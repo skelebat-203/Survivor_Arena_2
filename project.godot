@@ -10,9 +10,10 @@ config_version=5
 
 [application]
 
-config/name="Survivor_Arena_FPS"
+config/name="Lightkeper"
+config/version="0.1.0"
 run/main_scene="uid://b6ci7ppup0qv3"
-config/features=PackedStringArray("4.7", "Mobile")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]
@@ -22,11 +23,6 @@ window/size/viewport_height=1080
 window/size/mode=3
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
-
-[editor]
-
-version_control/plugin_name="GitPlugin"
-version_control/autoload_on_startup=true
 
 [input]
 
@@ -92,4 +88,4 @@ shoot={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-renderer/rendering_method="mobile"
+renderer/rendering_method="gl_compatibility"

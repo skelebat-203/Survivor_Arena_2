@@ -2,6 +2,12 @@
 .godot/
 /android/
 
+# Local tools (Godot binary, signing keys)
+/tools/
+
+# Addons: installed by hand and pinned in .claude/CLAUDE.md (Fresh clone setup)
+/addons/
+
 # Editor and tool config
 .idea
 .vscode

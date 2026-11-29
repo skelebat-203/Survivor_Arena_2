@@ -17,11 +17,13 @@ Makes things more dynamic and sets up an oportunity for the player to temporaral
 ## Home base
 Creates a rest point
 - A perminate platform no mobs spawn within projectile range of platform edge
+- Decided not to include: the lighthouse replaces the home base (0005 section 14).
 
 ## Gun
 - add an overheat mechanic
 	- Need a temp bar (top-right?)
 	- Need overheat animation
+	- Moved here from 0005 section 6. Overheat would be either a de-buff caused by an enemy ability, or part of the mechanics of an alternate weapon. Not a second ammo type.
 
 ## Mob 
 ### Despawm
@@ -39,6 +41,10 @@ Likely covered in tutorial
 	- every 5 sec regain 1 HP.
 	- At full move to the nearest platform that is not home base
 	- never run toward home base
+- Decided not to include: running away to discourage camping. Mobs now target the tower, not the player, so it does not fit (see 0005 section 4).
+
+### Retreat to heal (scoped in 0008-mobs-and-world.md, item 9)
+- A mob that is near death has an {nn}% chance of running away to heal, then coming back. It may return as an injured version.
 	
 ### Mob types
 - bat: homing, 3 hits to kill, gravity = 0
@@ -59,7 +65,8 @@ Likely covered in tutorial
 - Power shot
 
 ### Super PP Up???
-**beserk mode**  triggered as a bonus???
+**beserk mode** ("Flare")  triggered as a bonus???
+- Proposed, not scoped: the buff is not settled.
 - 30 sec
 - color shift
 - Move Speed boost
@@ -69,7 +76,17 @@ Likely covered in tutorial
 
 ## Swarm mode
 For {nn} every thime a mob despawns another spawns with no cool down
+- Scoped: folded into the difficulty ramp (0006 item 6).
 
+
+## Fear vs. action (moved here from 0005 section 8, all parked)
+Ideas to keep tension from being diluted by constant waves.
+- Low visibility, small sight radius. Hives show only as a glow. Sound comes before sight. Or no glow, and the player finds Hives by sound and mob direction.
+- Things shifting in the dark (uncertainty).
+- Larger variety of mobs with states or abilities. Some dormant until lit, some flee the light, some act only in the dark.
+- Scarce ammo, so the player chooses targets. (Limited ammo itself is scoped in 0006.)
+- Quiet gaps with heartbeat and breathing audible.
+- Resident Evil-style tension: scarcity, limited information, tension and release.
 
 ## Stats
 ### UI
